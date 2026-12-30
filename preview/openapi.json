@@ -89,7 +89,8 @@
                 "additionalProperties": false
               },
               "example": {
-                "name": "Linear"
+                "name": "Datadog",
+                "limit": 3
               }
             }
           }
@@ -576,9 +577,9 @@
                 "additionalProperties": false
               },
               "example": {
-                "industry": "Software",
+                "industry": "Software Development",
                 "country": "US",
-                "limit": 5
+                "limit": 2
               }
             }
           }
