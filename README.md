@@ -75,6 +75,10 @@ curl https://app.pumpgtm.com/api/v1/progress?sinceDays=7 \
   -H "Authorization: Bearer $PUMPGTM_KEY"
 ```
 
+## Company and website lookups in preview
+
+[See the seven preview endpoints and request examples](preview/README.md) for company domains, enrichment, search, job openings, website sources, page text and pricing. The [preview OpenAPI file](preview/openapi.json) covers enabled preview workspaces. The [main specification](openapi.json) tracks the public API.
+
 ## Endpoints
 
 The main calls, grouped by job. Every endpoint, with request and response schemas, is in [`openapi.json`](openapi.json) and at [pumpgtm.com/docs/api](https://pumpgtm.com/docs/api).
@@ -350,7 +354,7 @@ Answer with any 2xx within 10 seconds. A timeout, network error, 429 or 5xx is r
 
 ## Energy
 
-Energy is the unit for discovery. One Energy is one person found and returned to review by `find_people`. Nothing else spends it: sequences, messages, replies and webhooks are free. Most workspaces are not metered and see `{"enabled": false}`. Agency and platform workspaces carry a monthly allowance that resets on the first of each month, UTC, plus any Energy added on top.
+Use `GET /api/v1/energy` for the current allowance, remaining balance, per-action costs and cents per Energy. Partner users draw from their partner’s pool. Unmetered workspaces return `{"enabled": false}`. Discovery, person enrichment and AI search can all use Energy. Check `energyUsed` on person lookups to see what the call used. The seven company and website lookups in preview use zero Energy.
 
 ```bash
 curl https://app.pumpgtm.com/api/v1/energy -H "Authorization: Bearer $PUMPGTM_KEY"
@@ -361,7 +365,7 @@ curl https://app.pumpgtm.com/api/v1/energy -H "Authorization: Bearer $PUMPGTM_KE
   "periodStart": "2026-09-01T00:00:00.000Z", "resetsAt": "2026-10-01T00:00:00.000Z" }
 ```
 
-When a `find_people` run would return more people than `remaining`, it is refused with the structured error `energy_exhausted` and nobody is contacted. Lower the count or add Energy. The same numbers appear under `energy` in the MCP `get_workspace` summary and on the Overview page of the app. To add Energy, write to hello@pumpgtm.com; self-serve top-ups are not live yet.
+A balance check does not reserve Energy. If you receive `energy_exhausted`, check the current balance before reducing the request or arranging more Energy.
 
 ## Errors
 
